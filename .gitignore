@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Saída local do robô (não versionada; vira artifact no Actions)
+ultimas_ofertas.txt
+ofertas_video/
+*.log
