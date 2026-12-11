@@ -22,19 +22,24 @@ AFILIADOS_PADRAO = Path("afiliados.json")
 
 
 def ler_linhas(caminho: Path) -> list[str]:
-    """Lê um arquivo de texto ignorando linhas vazias."""
-    return [
-        linha.strip()
-        for linha in caminho.read_text(encoding="utf-8").splitlines()
-        if linha.strip()
-    ]
+    """Lê um arquivo de texto ignorando linhas vazias.
+
+    Usa ``utf-8-sig`` para tolerar o BOM que o PowerShell/Bloco de Notas
+    costumam adicionar ao salvar.
+    """
+    linhas = []
+    for linha in caminho.read_text(encoding="utf-8-sig").splitlines():
+        limpa = linha.strip().lstrip("\ufeff")
+        if limpa:
+            linhas.append(limpa)
+    return linhas
 
 
 def _carregar_existentes(caminho: Path) -> dict[str, str]:
     if not caminho.exists():
         return {}
     try:
-        dados = json.loads(caminho.read_text(encoding="utf-8"))
+        dados = json.loads(caminho.read_text(encoding="utf-8-sig"))
     except (OSError, json.JSONDecodeError) as erro:
         raise SystemExit(f"ERRO: não consegui ler {caminho}: {erro}") from erro
     if not isinstance(dados, dict):
