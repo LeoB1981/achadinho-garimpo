@@ -1,7 +1,450 @@
 {
-  "versao": 1,
+  "atualizado_em": "2026-12-11T21:10:43Z",
   "grupo": "Achadinho",
-  "atualizado_em": null,
-  "total": 0,
-  "ofertas": {}
+  "ofertas": {
+    "MLB18725310": {
+      "desconto": 67.0,
+      "nota": 4.8,
+      "preco": 77.9,
+      "preco_original": 239.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Creatina 1kg Suplemento Monohidratada em pó 100% Pura - Soldiers Nutrition",
+      "url": "https://www.mercadolivre.com.br/creatina-1kg-suplemento-monohidratada-em-po-100-pura-soldiers-nutrition/p/MLB18725310",
+      "vendidos": 750000
+    },
+    "MLB19603205": {
+      "desconto": 33.0,
+      "nota": 4.9,
+      "preco": 42.9,
+      "preco_original": 64.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Creatina (250g) Monohidratada - Growth Supplements Sem Sabor",
+      "url": "https://www.mercadolivre.com.br/creatina-250g-monohidratada-growth-supplements-sem-sabor/p/MLB19603205",
+      "vendidos": null
+    },
+    "MLB25929487": {
+      "desconto": 50.0,
+      "nota": 4.9,
+      "preco": 78.9,
+      "preco_original": 159.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor",
+      "url": "https://www.mercadolivre.com.br/creatina-monohidratada-pura-1kg-dark-lab-unidade-sem-sabor/p/MLB25929487",
+      "vendidos": 500000
+    },
+    "MLB26796581": {
+      "desconto": 50.0,
+      "nota": 4.9,
+      "preco": 49.9,
+      "preco_original": 99.8,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Creatina Monohidratada Pura 500g Dark Lab Unidade",
+      "url": "https://www.mercadolivre.com.br/creatina-monohidratada-pura-500g-dark-lab-unidade/p/MLB26796581",
+      "vendidos": null
+    },
+    "MLB30144703": {
+      "desconto": 50.0,
+      "nota": 4.8,
+      "preco": 159.9,
+      "preco_original": 319.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo",
+      "url": "https://www.mercadolivre.com.br/parafusadeira-furadeira-de-impacto-the-black-tools-profissional-tb-21px-2-baterias-com-maleta-60hz-amarelo/p/MLB30144703",
+      "vendidos": 250000
+    },
+    "MLB3800842215": {
+      "desconto": 56.0,
+      "nota": 4.8,
+      "preco": 29.9,
+      "preco_original": 69.31,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Camiseta Dry-fit Preta Caveira Unisex Dark Lab",
+      "url": "https://produto.mercadolivre.com.br/MLB-3800842215-camiseta-dry-fit-preta-caveira-unisex-dark-lab-_JM",
+      "vendidos": 10000
+    },
+    "MLB40656539": {
+      "desconto": 40.0,
+      "nota": 4.8,
+      "preco": 474.05,
+      "preco_original": 799.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Kit Starlink MINI Internet Via Satélite",
+      "url": "https://www.mercadolivre.com.br/kit-starlink-mini-internet-via-satelite/p/MLB40656539",
+      "vendidos": 100000
+    },
+    "MLB42978348": {
+      "desconto": 56.0,
+      "nota": 4.7,
+      "preco": 479.53,
+      "preco_original": 1094.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Bicicleta Ergométrica Bike Spinning 6kg Sensação inércia Fitness Preto e Vermelho Sevenfit Para Cardio E Musculação",
+      "url": "https://www.mercadolivre.com.br/bicicleta-ergometrica-bike-spinning-6kg-sensacao-inercia-fitness-preto-e-vermelho-sevenfit-para-cardio-e-musculacao/p/MLB42978348",
+      "vendidos": 50000
+    },
+    "MLB45892583": {
+      "desconto": 27.0,
+      "nota": 4.5,
+      "preco": 152.95,
+      "preco_original": 210.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Estante Armário Prateleira de Aço 6 Bandejas Organizador Galvanizada Suporta 150kg 190cm x 90cm x 28cm",
+      "url": "https://www.mercadolivre.com.br/estante-armario-prateleira-de-aco-6-bandejas-organizador-galvanizada-suporta-150kg-190cm-x-90cm-x-28cm/p/MLB45892583",
+      "vendidos": 10000
+    },
+    "MLB46836439": {
+      "desconto": 48.0,
+      "nota": 4.8,
+      "preco": 179.99,
+      "preco_original": 349.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Kit 2 Câmeras Segurança Ip Interna Externa Wifi iCSee Infravermelho Prova D’Água - HW",
+      "url": "https://www.mercadolivre.com.br/kit-2-cameras-seguranca-ip-interna-externa-wifi-icsee-infravermelho-prova-dagua-hw/p/MLB46836439",
+      "vendidos": 250000
+    },
+    "MLB47109375": {
+      "desconto": 42.0,
+      "nota": 4.9,
+      "preco": 1276.0,
+      "preco_original": 2212.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smartphone Samsung Galaxy A36 5G 128GB 6GB RAM Câmera Tripla de até 50MP Selfie de 12MP IP67 Super AMOLED 6.7'' NFC Recu",
+      "url": "https://www.mercadolivre.com.br/smartphone-samsung-galaxy-a36-5g-128gb-6gb-ram-camera-tripla-de-ate-50mp-selfie-de-12mp-ip67-super-amoled-67-nfc-recursos-ai-android-e-seguranca-snapdragon-branco/p/MLB47109375",
+      "vendidos": 10000
+    },
+    "MLB47770588": {
+      "desconto": 20.0,
+      "nota": 4.5,
+      "preco": 26.39,
+      "preco_original": 32.99,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Kit 50 Cabide Adulto Preto Reforçado Organizador Combate",
+      "url": "https://www.mercadolivre.com.br/kit-50-cabide-adulto-preto-reforcado-organizador-combate/p/MLB47770588",
+      "vendidos": 100000
+    },
+    "MLB50592250": {
+      "desconto": 40.0,
+      "nota": 4.9,
+      "preco": 128.0,
+      "preco_original": 213.88,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Power Bank Basike 20000mAh Preto, Carga Rápida 22.5W para iPhone e Samsung, Com Cabos Embutidos e Display",
+      "url": "https://www.mercadolivre.com.br/power-bank-basike-20000mah-preto-carga-rapida-225w-para-iphone-e-samsung-com-cabos-embutidos-e-display/p/MLB50592250",
+      "vendidos": 50000
+    },
+    "MLB51233304": {
+      "desconto": 38.0,
+      "nota": 4.9,
+      "preco": 3818.0,
+      "preco_original": 6199.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Notebook Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H 8GB 512GB SSD Windows 11 15.3\" - 83NS0002BR Luna Grey",
+      "url": "https://www.mercadolivre.com.br/notebook-lenovo-ideapad-slim-3-15irh10-intel-core-i5-13420h-8gb-512gb-ssd-windows-11-153-83ns0002br-luna-grey/p/MLB51233304",
+      "vendidos": 10000
+    },
+    "MLB51533757": {
+      "desconto": 44.0,
+      "nota": 4.9,
+      "preco": 1653.0,
+      "preco_original": 2999.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Celular smartphone Motorola G86 5G 256gb 8gb+16gb Ram Boost Grafite",
+      "url": "https://www.mercadolivre.com.br/celular-smartphone-motorola-g86-5g-256gb-8gb16gb-ram-boost-grafite/p/MLB51533757",
+      "vendidos": 10000
+    },
+    "MLB53222689": {
+      "desconto": 43.0,
+      "nota": 4.9,
+      "preco": 107.77,
+      "preco_original": 189.99,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Kit 10 Potes Herméticos Vidro 640ml Starhouse Marmita Forno Micro-ondas Airfryer com 4 travas de super vedação",
+      "url": "https://www.mercadolivre.com.br/kit-10-potes-hermeticos-vidro-640ml-starhouse-marmita-forno-micro-ondas-airfryer-com-4-travas-de-super-vedacao/p/MLB53222689",
+      "vendidos": 250000
+    },
+    "MLB54963045": {
+      "desconto": 51.0,
+      "nota": 4.9,
+      "preco": 879.0,
+      "preco_original": 1799.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Celular Samsung Galaxy A07 256gb 8gb Câmera 50mp Verde",
+      "url": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a07-256gb-8gb-camera-50mp-verde/p/MLB54963045",
+      "vendidos": 50000
+    },
+    "MLB55034955": {
+      "desconto": 32.0,
+      "nota": 4.9,
+      "preco": 708.34,
+      "preco_original": 1049.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Samsung Galaxy A07 128gb 4gb Ram Preto",
+      "url": "https://www.mercadolivre.com.br/samsung-galaxy-a07-128gb-4gb-ram-preto/p/MLB55034955",
+      "vendidos": 100000
+    },
+    "MLB55044657": {
+      "desconto": 43.0,
+      "nota": 4.9,
+      "preco": 845.1,
+      "preco_original": 1499.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Celular Samsung Galaxy A17 Com Ia, 128gb, 4gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Cinza",
+      "url": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-com-ia-128gb-4gb-ram-cam-de-50mp-tela-de-67-nfc-ip54-cinza/p/MLB55044657",
+      "vendidos": 50000
+    },
+    "MLB5532075156": {
+      "desconto": 53.0,
+      "nota": 4.6,
+      "preco": 135.99,
+      "preco_original": 289.99,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Tênis Kappa Pulse Rx Unissex Corrida Conforto",
+      "url": "https://produto.mercadolivre.com.br/MLB-5532075156-tnis-kappa-pulse-rx-unissex-corrida-conforto-_JM",
+      "vendidos": 100000
+    },
+    "MLB58519492": {
+      "desconto": 42.0,
+      "nota": 4.7,
+      "preco": 45.0,
+      "preco_original": 78.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Fone Ouvido Bluetooth 5.4 Sem Fio Estojo De Carregamento Anti Ruido A Prova Dagua Compatível Com Ios Samsung Galaxy Andr",
+      "url": "https://www.mercadolivre.com.br/fone-ouvido-bluetooth-54-sem-fio-estojo-de-carregamento-anti-ruido-a-prova-dagua-compativel-com-ios-samsung-galaxy-android-tws-wireless-air-premium-microfone-touch-marca-pro-phone-see/p/MLB58519492",
+      "vendidos": 50000
+    },
+    "MLB58582424": {
+      "desconto": 38.0,
+      "nota": 4.7,
+      "preco": 56.77,
+      "preco_original": 91.77,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "TESTO ESSENCIAL - Fórmula Exclusiva com Feno Grego + Boro + Arginina + ZMA + Vitamina B6 - 60 cápsulas - Precursor da Te",
+      "url": "https://www.mercadolivre.com.br/testo-essencial-formula-exclusiva-com-feno-grego-boro-arginina-zma-vitamina-b6-60-capsulas-precursor-da-testosterona/p/MLB58582424",
+      "vendidos": 100000
+    },
+    "MLB63036814": {
+      "desconto": 34.0,
+      "nota": 4.9,
+      "preco": 979.94,
+      "preco_original": 1499.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smart Tv 32 Philco P32vik Roku Led Dolby Audio Hdr Wi-fi 110/220v",
+      "url": "https://www.mercadolivre.com.br/smart-tv-32-philco-p32vik-roku-led-dolby-audio-hdr-wi-fi-110220v/p/MLB63036814",
+      "vendidos": 10000
+    },
+    "MLB63040715": {
+      "desconto": 42.0,
+      "nota": 4.9,
+      "preco": 1449.0,
+      "preco_original": 2499.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smart Tv 43 Philco P43vik Roku Led Dolby Audio Wi-fi Hdmi Hdr Full Hd 110/220v",
+      "url": "https://www.mercadolivre.com.br/smart-tv-43-philco-p43vik-roku-led-dolby-audio-wi-fi-hdmi-hdr-full-hd-110220v/p/MLB63040715",
+      "vendidos": 10000
+    },
+    "MLB66055148": {
+      "desconto": 36.0,
+      "nota": 4.9,
+      "preco": 949.9,
+      "preco_original": 1499.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smart Tv 32 Philco Roku Tv Dolby Áudio Hdr10 P32crb",
+      "url": "https://www.mercadolivre.com.br/smart-tv-32-philco-roku-tv-dolby-audio-hdr10-p32crb/p/MLB66055148",
+      "vendidos": 50000
+    },
+    "MLB6661865394": {
+      "desconto": 27.0,
+      "nota": 4.9,
+      "preco": 428.47,
+      "preco_original": 587.4,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Alexa Echo Dot 5a Geração Assistente Voz Som Alto Original",
+      "url": "https://produto.mercadolivre.com.br/MLB-6661865394-alexa-echo-dot-5a-geraco-assistente-voz-som-alto-original-_JM",
+      "vendidos": 500
+    },
+    "MLB66637233": {
+      "desconto": 24.0,
+      "nota": 4.9,
+      "preco": 78.9,
+      "preco_original": 104.9,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Creatina Monohidratada 500g em Pó (Growth)",
+      "url": "https://www.mercadolivre.com.br/creatina-monohidratada-500g-em-po-growth/p/MLB66637233",
+      "vendidos": 250000
+    },
+    "MLB66895633": {
+      "desconto": 28.0,
+      "nota": 4.9,
+      "preco": 449.0,
+      "preco_original": 623.96,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Fritadeira Air Fryer Philco 16 Litros Paf16c Preto 220v",
+      "url": "https://www.mercadolivre.com.br/fritadeira-air-fryer-philco-16-litros-paf16c-preto-220v/p/MLB66895633",
+      "vendidos": 10000
+    },
+    "MLB66999694": {
+      "desconto": 22.0,
+      "nota": 4.9,
+      "preco": 1889.0,
+      "preco_original": 2429.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Ar Split Inverter 12000 Midea Airvolution Lite Frio 38TBVCA12M5 42EBVCA12M5",
+      "url": "https://www.mercadolivre.com.br/ar-split-inverter-12000-midea-airvolution-lite-frio-38tbvca12m5-42ebvca12m5/p/MLB66999694",
+      "vendidos": 1000
+    },
+    "MLB67267597": {
+      "desconto": 40.0,
+      "nota": 4.9,
+      "preco": 2089.0,
+      "preco_original": 3499.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smart Tv Philco 50 P50vik 4k Uhd Led Roku Dolby Audio Wi-fi Hdr10 110/220v",
+      "url": "https://www.mercadolivre.com.br/smart-tv-philco-50-p50vik-4k-uhd-led-roku-dolby-audio-wi-fi-hdr10-110220v/p/MLB67267597",
+      "vendidos": 10000
+    },
+    "MLB74678961": {
+      "desconto": 68.0,
+      "nota": 4.9,
+      "preco": 86.0,
+      "preco_original": 269.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Mochila jiesipote À Prova D'água Reforçada Expansível Cor Preto",
+      "url": "https://www.mercadolivre.com.br/mochila-jiesipote-prova-dagua-reforcada-expansivel-cor-preto/p/MLB74678961",
+      "vendidos": 10000
+    },
+    "MLB74933617": {
+      "desconto": 56.0,
+      "nota": 4.8,
+      "preco": 170.99,
+      "preco_original": 390.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Auxiliar De Partida Bateria Carro Compressor De Ar Portátil 12V 4 funções em 1 Inflador Digital Calibrador Pneu Power Ba",
+      "url": "https://www.mercadolivre.com.br/auxiliar-de-partida-bateria-carro-compressor-de-ar-portatil-12v-4-funcoes-em-1-inflador-digital-calibrador-pneu-power-bank-lanterna-led-emergencia-automotiva-moto-suv-bicicleta-caminhonete-midiafone/p/MLB74933617",
+      "vendidos": 5000
+    },
+    "MLB76779956": {
+      "desconto": 41.0,
+      "nota": 4.9,
+      "preco": 2276.0,
+      "preco_original": 3899.0,
+      "registrado_em": "2026-12-11T21:10:43Z",
+      "titulo": "Smart TV 4K 50\" LG NANO UHD AI NU850 2026 Processador α7 Ger9 HDR10 Xbox Bluetooth Wi-Fi AI Search Google Gemini webOS 2",
+      "url": "https://www.mercadolivre.com.br/smart-tv-4k-50-lg-nano-uhd-ai-nu850-2026-processador-7-ger9-hdr10-xbox-bluetooth-wi-fi-ai-search-google-gemini-webos-26-50nu850bpsa/p/MLB76779956",
+      "vendidos": 1000
+    }
+  },
+  "pendentes": {
+    "MLB18920578": {
+      "desconto": 50.0,
+      "id": "MLB18920578",
+      "nota": 4.9,
+      "preco": 201.13,
+      "preco_original": 404.91,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Secador Taiff Style 2000w Motor Ac Preto 127 v",
+      "url": "https://www.mercadolivre.com.br/secador-taiff-style-2000w-motor-ac-preto-127-v/p/MLB18920578",
+      "vendidos": 50000
+    },
+    "MLB3777406449": {
+      "desconto": 68.0,
+      "id": "MLB3777406449",
+      "nota": 4.8,
+      "preco": 93.1,
+      "preco_original": 299.9,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Tênis Vizzano Casual Feminino Plataforma Leve Ultra Conforto",
+      "url": "https://produto.mercadolivre.com.br/MLB-3777406449-tnis-vizzano-casual-feminino-plataforma-leve-ultra-conforto-_JM",
+      "vendidos": 50000
+    },
+    "MLB44993880": {
+      "desconto": 69.0,
+      "id": "MLB44993880",
+      "nota": 4.8,
+      "preco": 617.1,
+      "preco_original": 2052.0,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Máquina Solda Inversora 250a Sem Gás 3 Em 1 110v/220v Dobevi",
+      "url": "https://www.mercadolivre.com.br/maquina-solda-inversora-250a-sem-gas-3-em-1-110v220v-dobevi/p/MLB44993880",
+      "vendidos": 5000
+    },
+    "MLB78379439": {
+      "desconto": 43.0,
+      "id": "MLB78379439",
+      "nota": 4.8,
+      "preco": 303.9,
+      "preco_original": 539.9,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Parafusadeira Furadeira De Impacto The Black Tools Profissional Bateria 21V C/ Maleta + Kit Acessórios 145 Peças TBKIT23",
+      "url": "https://www.mercadolivre.com.br/parafusadeira-furadeira-de-impacto-the-black-tools-profissional-bateria-21v-c-maleta-kit-acessorios-145-pecas-tbkit23/p/MLB78379439",
+      "vendidos": 100
+    },
+    "url-210d65f66d97d4cc": {
+      "desconto": 67.0,
+      "id": "url-210d65f66d97d4cc",
+      "nota": 4.8,
+      "preco": 78.0,
+      "preco_original": 240.0,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Massageador Pescoço Ombro Recarregável Maozinha Deep 3d 127/220v Verde-escuro",
+      "url": "https://www.mercadolivre.com.br/massageador-pescoco-ombro-recarregavel-maozinha-deep-3d/up/MLBU3878583229",
+      "vendidos": 5000
+    },
+    "url-28f01058e706a9b9": {
+      "desconto": 20.0,
+      "id": "url-28f01058e706a9b9",
+      "nota": 4.6,
+      "preco": 1576.0,
+      "preco_original": 1990.0,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Sala De Jantar 160x80 Lottus Mdf/vidro 6 Cadeiras Bom Pastor Base Naturale Cadeiras Bege Matelassê (losangos)",
+      "url": "https://www.mercadolivre.com.br/sala-de-jantar-160x80-lottus-mdfvidro-6-cadeiras-bom-pastor/up/MLBU3768302407",
+      "vendidos": 500
+    },
+    "url-337b172c7d4b8eb4": {
+      "desconto": 21.0,
+      "id": "url-337b172c7d4b8eb4",
+      "nota": 4.9,
+      "preco": 1458.0,
+      "preco_original": 1869.0,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Ar Condicionado Inverter Philco 9000 Btus Frio 220v Pac9ft Branco 220v",
+      "url": "https://www.mercadolivre.com.br/ar-condicionado-inverter-philco-9000-btus-frio-220v-pac9ft/up/MLBU4135027763",
+      "vendidos": 1000
+    },
+    "url-638fbab52d46d278": {
+      "desconto": 54.0,
+      "id": "url-638fbab52d46d278",
+      "nota": 4.8,
+      "preco": 86.25,
+      "preco_original": 187.88,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Perfume Arábe Asad Bourbon 100ml - Marca Isabelle La Belle | Fixação Intensa, Notas Amadeiradas Marcantes E Elegância Ma",
+      "url": "https://www.mercadolivre.com.br/perfume-arabe-asad-bourbon-100ml--marca-isabelle-la-belle--fixacao-intensa-notas-amadeiradas-marcantes-e-elegancia-masculina/up/MLBU3142068675",
+      "vendidos": 10000
+    },
+    "url-b32b16fd80cdb48c": {
+      "desconto": 46.0,
+      "id": "url-b32b16fd80cdb48c",
+      "nota": 4.7,
+      "preco": 211.85,
+      "preco_original": 397.45,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Central Multimídia Universal Mp5 1 Din 7 Espelha Dvd+ Cam Kit Multimidia 1 Din",
+      "url": "https://www.mercadolivre.com.br/central-multimidia-universal-mp5-1-din-7-espelha-dvd-cam/up/MLBU2975549211",
+      "vendidos": 5000
+    },
+    "url-c4533c5e8b8d3f51": {
+      "desconto": 59.0,
+      "id": "url-c4533c5e8b8d3f51",
+      "nota": 4.8,
+      "preco": 77.59,
+      "preco_original": 189.99,
+      "registrado_em": "2026-12-11T20:09:49Z",
+      "titulo": "Torneira Gourmet Cozinha Para Cuba Monocomando Bico Móvel Prateado Parede",
+      "url": "https://www.mercadolivre.com.br/torneira-gourmet-cozinha-para-cuba-monocomando-bico-movel/up/MLBU3905683013",
+      "vendidos": 1000
+    }
+  },
+  "total": 33,
+  "versao": 1
 }
