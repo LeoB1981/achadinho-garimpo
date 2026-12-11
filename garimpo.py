@@ -44,6 +44,7 @@ Variáveis de ambiente (todas opcionais):
     AFILIADO_TEMPLATE        template do link ({url}, {url_codificada}, {id})
     AFILIADOS_ARQUIVO        JSON {ID: link} (padrão: afiliados.json)
     AFILIADOS_JSON           mesmo JSON acima, direto no env (tem prioridade)
+    ARQUIVO_URLS_AFILIADO    URLs novas para gerar links no painel (afiliar_urls.txt)
     GERAR_VIDEO              "0" desliga o vídeo vertical (padrão: 1)
     PASTA_VIDEO              pasta dos mp4/txt (padrão: ofertas_video)
     ARQUIVO_ENVIADOS         caminho do JSON de controle (padrão: ja_enviados.json)
@@ -83,6 +84,7 @@ URL_OFERTAS_PADRAO = "https://www.mercadolivre.com.br/ofertas"
 ARQUIVO_ENVIADOS_PADRAO = Path("ja_enviados.json")
 ARQUIVO_SAIDA_PADRAO = Path("ultimas_ofertas.txt")
 AFILIADOS_ARQUIVO_PADRAO = Path("afiliados.json")
+ARQUIVO_URLS_AFILIADO_PADRAO = Path("afiliar_urls.txt")
 PASTA_VIDEO_PADRAO = Path("ofertas_video")
 
 # Vídeo vertical curto (9:16), gerado a partir das fotos do anúncio.
@@ -1683,6 +1685,67 @@ def link_afiliado(
     return PLACEHOLDER_AFILIADO
 
 
+def gravar_urls_afiliado(
+    caminho: Path,
+    ofertas: Iterable[Oferta],
+    mapa: dict[str, str] | None = None,
+    template: str = "",
+    caminho_ids: Path | None = None,
+) -> int:
+    """Grava as URLs que ainda precisam de link, uma por linha.
+
+    O ``Gerador de links`` do painel de afiliados aceita várias URLs de uma vez
+    (uma por linha) e devolve os links curtos na mesma ordem. Este arquivo é o
+    que o usuário cola lá; por isso não pode ter cabeçalho nem comentários.
+
+    Também grava um arquivo irmão com os IDs na mesma ordem, usado por
+    ``preencher_afiliados.py`` para montar o mapa sem erro de pareamento.
+
+    Ofertas já resolvidas (mapa por ID ou template) são ignoradas. Retorna
+    quantas URLs foram gravadas.
+    """
+    if template:
+        return 0
+
+    pendentes: list[str] = []
+    ids: list[str] = []
+    vistos: set[str] = set()
+    for oferta in ofertas:
+        if mapa and (oferta.id in mapa or (oferta.id_avaliacao or "") in mapa):
+            continue
+        url = (oferta.url or "").strip()
+        if not url or url in vistos:
+            continue
+        vistos.add(url)
+        pendentes.append(url)
+        ids.append(oferta.id)
+
+    if not pendentes:
+        return 0
+
+    if caminho_ids is None:
+        caminho_ids = caminho.with_name("afiliar_ids.txt")
+
+    try:
+        caminho.write_text("\n".join(pendentes) + "\n", encoding="utf-8")
+        caminho_ids.write_text("\n".join(ids) + "\n", encoding="utf-8")
+    except OSError as erro:
+        logger.warning("Afiliado: não foi possível gravar %s (%s).", caminho, erro)
+        return 0
+
+    logger.info(
+        "Afiliado: %d URL(s) sem link gravada(s) em %s (IDs em %s).",
+        len(pendentes),
+        caminho,
+        caminho_ids,
+    )
+    logger.info(
+        "Próximo passo: cole as URLs no Gerador de links do painel, copie os "
+        "links curtos e rode: python preencher_afiliados.py links_afiliado.txt"
+    )
+    return len(pendentes)
+
+
 # --------------------------------------------------------------------------- #
 # Mensagens para o grupo "Achadinho"
 # --------------------------------------------------------------------------- #
@@ -2235,6 +2298,19 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         help="JSON {ID do produto: link de afiliado} (opcional)",
     )
     parser.add_argument(
+        "--urls-afiliado",
+        type=Path,
+        default=Path(
+            os.getenv(
+                "ARQUIVO_URLS_AFILIADO", str(ARQUIVO_URLS_AFILIADO_PADRAO)
+            )
+        ),
+        help=(
+            "arquivo texto, uma URL por linha, das ofertas novas que ainda "
+            "não têm link de afiliado (padrão: afiliar_urls.txt)"
+        ),
+    )
+    parser.add_argument(
         "--video",
         dest="video",
         action="store_true",
@@ -2504,6 +2580,12 @@ def main(argv: list[str] | None = None) -> int:
             "Afiliado: nenhum link configurado; a legenda fica com o placeholder. "
             "Use --afiliado-arquivo (afiliados.json) ou --afiliado-template."
         )
+    gravar_urls_afiliado(
+        args.urls_afiliado,
+        novas,
+        mapa=afiliados,
+        template=args.afiliado_template,
+    )
     mensagens = formatar_mensagens(
         novas,
         afiliados=afiliados,

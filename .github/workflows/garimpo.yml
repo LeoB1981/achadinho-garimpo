@@ -96,6 +96,8 @@ jobs:
           name: ofertas-achadinho-${{ github.run_number }}
           path: |
             ultimas_ofertas.txt
+            afiliar_urls.txt
+            afiliar_ids.txt
             ofertas_video/
           if-no-files-found: ignore
           retention-days: 7

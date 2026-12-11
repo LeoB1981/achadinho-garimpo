@@ -6,5 +6,8 @@ venv/
 
 # Saída local do robô (não versionada; vira artifact no Actions)
 ultimas_ofertas.txt
+afiliar_urls.txt
+afiliar_ids.txt
+links_afiliado.txt
 ofertas_video/
 *.log

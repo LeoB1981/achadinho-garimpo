@@ -19,11 +19,13 @@ espaço para o seu link de afiliado) e evita repetir ofertas usando o arquivo
 ```
 .
 ├── .github/workflows/garimpo.yml   # agendamento + commit automático
-├── .gitignore
-├── README.md
+├── .github/workflows/teste-video.yml # teste manual do gerador de vídeo
+├── afiliados.json                  # mapa ID do produto -> link de afiliado
 ├── garimpo.py                      # API/web, filtros, formatação e main()
 ├── ja_enviados.json                # controle de ofertas já vistas
-└── requirements.txt                # requests + beautifulsoup4
+├── preencher_afiliados.py          # mescla os links copiados do painel
+├── requirements.txt                # requests + beautifulsoup4 + Pillow/ffmpeg
+└── teste_video.py                  # gera um mp4 de exemplo (sem Mercado Livre)
 ```
 
 ## Como funciona
@@ -217,35 +219,73 @@ robô foi validado com um snapshot real da página `/ofertas`.
 
 ## Links de afiliado (painel oficial)
 
-O programa de afiliados do Mercado Livre gera **um link por produto**
-(`https://mercadolivre.com/sec/...`), sem parâmetro de URL. Por isso o robô usa
-um **mapa ID do produto → link**:
+O painel gera **um link curto por produto** (`https://meli.la/...`), sem
+parâmetro de URL. Por isso o robô trabalha com um **mapa ID do produto → link**:
 
 ```json
 {
-  "MLB3527480923": "https://mercadolivre.com/sec/1a2b3c"
+  "MLB3527480923": "https://meli.la/2jRnQVr"
 }
 ```
 
-Passo a passo:
+### Fluxo recomendado (em lote)
 
-1. Rode o garimpo (workflow ou `python garimpo.py --dry-run`) e veja no log /
-   `ultimas_ofertas.txt` o **ID** e a URL de cada oferta.
-2. No painel de afiliados, gere o link do produto.
-3. Adicione a linha correspondente em `afiliados.json`.
-4. Rode de novo: a legenda passa a sair com o link de afiliado no lugar do
+1. Rode o garimpo (workflow ou `python garimpo.py --dry-run`). Além das
+   mensagens, o robô grava **`afiliar_urls.txt`** com as URLs das ofertas novas
+   que ainda não têm link — uma por linha, sem cabeçalho.
+2. Baixe esse arquivo no artifact do run (ou abra no runner local).
+3. No painel de afiliados, abra **Ferramentas → Gerador de links**
+   (`mercadolivre.com.br/afiliados/linkbuilder`).
+4. Cole o conteúdo de `afiliar_urls.txt` na caixa "Insira 1 ou mais URLs
+   separados por 1 linha" e clique em **Gerar**.
+5. Selecione **Links curtos** e clique em **Copiar todos**.
+6. Cole o resultado em `links_afiliado.txt` (um link por linha) e rode:
+
+   ```bash
+   python preencher_afiliados.py links_afiliado.txt
+   ```
+
+   O script pareia os links com `afiliar_ids.txt` (mesma ordem), valida a
+   quantidade e atualiza `afiliados.json` sem apagar o que já existia:
+
+   ```json
+   {
+     "MLB3527480923": "https://meli.la/2jRnQVr",
+     "MLB9876543210": "https://meli.la/1o6nexS"
+   }
+   ```
+
+   Dá para editar o JSON à mão, se preferir. Use `--dry-run` para conferir
+   antes de gravar.
+
+7. Rode de novo: a legenda passa a sair com o link de afiliado no lugar do
    `[COLE_SEU_LINK_AFILIADO]`.
 
-Detalhes:
+> O gerador usa a **sua sessão logada** no Mercado Livre. O robô do GitHub
+> **nunca** faz login: ele apenas gera a lista de URLs e consome o mapa pronto.
 
+### Fluxo manual (produto a produto)
+
+No **hub de afiliados**, cada card tem **Compartilhar → Copiar link**. O link
+copiado é o mesmo link curto `meli.la` daquele produto. Serve para poucas
+ofertas, mas o fluxo em lote acima é mais rápido.
+
+### Detalhes
+
+- Ofertas já presentes no mapa são ignoradas ao montar `afiliar_urls.txt`.
 - Chaves começando com `_` em `afiliados.json` são tratadas como comentário.
-- **Repositório público?** Prefira cadastrar o mesmo JSON no secret
-  `AFILIADOS_JSON` (Settings → Secrets and variables → Actions). Ele tem
-  prioridade sobre o arquivo e não fica exposto.
+- Os links de afiliado **não são segredo** (aparecem nos posts). O arquivo
+  `afiliados.json` versionado é o jeito mais simples. Se preferir não
+  versioná-los, cadastre o mesmo JSON no secret `AFILIADOS_JSON`
+  (Settings → Secrets and variables → Actions); ele tem prioridade sobre o
+  arquivo. Lembre de atualizar o secret a cada lote.
+- `afiliar_urls.txt`, `afiliar_ids.txt` e `links_afiliado.txt` não são
+  versionados (ficam no `.gitignore` e no artifact).
 - Use `--dry-run` para conferir as legendas sem gravar `ja_enviados.json`.
 - Para serviços de terceiros que aceitam a URL como parâmetro, ainda existe o
   `AFILIADO_TEMPLATE` com `{url}`, `{url_codificada}` e `{id}`, por exemplo
-  `https://servico/?u={url_codificada}`.
+  `https://servico/?u={url_codificada}`. Quando ele está configurado, o robô
+  não gera `afiliar_urls.txt` (não há o que preencher à mão).
 
 ## Limitações importantes (leia)
 
