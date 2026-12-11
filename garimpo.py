@@ -412,6 +412,7 @@ def carregar_enviados(caminho: Path | str = ARQUIVO_ENVIADOS_PADRAO) -> dict[str
         "atualizado_em": None,
         "total": 0,
         "ofertas": {},
+        "pendentes": {},
     }
 
     if not caminho.exists():
@@ -451,6 +452,7 @@ def carregar_enviados(caminho: Path | str = ARQUIVO_ENVIADOS_PADRAO) -> dict[str
     dados["ofertas"] = registros
     dados.setdefault("versao", 1)
     dados.setdefault("grupo", GRUPO)
+    dados.setdefault("pendentes", {})
     dados["total"] = len(registros)
     return dados
 
@@ -1580,7 +1582,10 @@ def filtrar_ofertas(
     ordenar: str = "desconto",
 ) -> list[Oferta]:
     """Mantém ofertas inéditas, com preço válido, desconto e nota mínimos."""
-    ja_vistas = (enviados or {}).get("ofertas") or {}
+    ja_vistas = set((enviados or {}).get("ofertas") or {})
+    pendentes = (enviados or {}).get("pendentes") or {}
+    if isinstance(pendentes, dict):
+        ja_vistas.update(pendentes.keys())
     selecionadas: list[Oferta] = []
     ids: set[str] = set()
 
@@ -1685,12 +1690,67 @@ def link_afiliado(
     return PLACEHOLDER_AFILIADO
 
 
+def _tem_link_para_oferta(
+    oferta: Oferta,
+    mapa: dict[str, str] | None = None,
+    template: str = "",
+) -> bool:
+    """Indica se a oferta já tem link resolvido (mapa ou template)."""
+    if template:
+        return True
+    if mapa:
+        for chave in (oferta.id, oferta.id_avaliacao or ""):
+            if chave and chave in mapa:
+                return True
+    return False
+
+
+def _tem_link_para_registro(
+    registro: dict[str, Any],
+    mapa: dict[str, str] | None = None,
+    template: str = "",
+) -> bool:
+    """Mesma verificação para registros salvos em ``ja_enviados.json``."""
+    if template:
+        return True
+    if mapa:
+        chave = registro.get("id") or ""
+        if chave and chave in mapa:
+            return True
+    return False
+
+
+def _registro_da_oferta(oferta: Oferta) -> dict[str, Any]:
+    """Converte uma Oferta em registro persistível (inclui o id)."""
+    registro = oferta.como_registro()
+    registro["id"] = oferta.id
+    if oferta.id_avaliacao:
+        registro["id_avaliacao"] = oferta.id_avaliacao
+    return registro
+
+
+def _oferta_do_registro(registro: dict[str, Any]) -> Oferta:
+    """Reconstrói uma Oferta (básica) a partir de um registro salvo."""
+    return Oferta(
+        id=str(registro.get("id") or ""),
+        titulo=registro.get("titulo") or "",
+        preco=float(registro.get("preco") or 0.0),
+        preco_original=registro.get("preco_original"),
+        desconto=float(registro.get("desconto") or 0.0),
+        url=registro.get("url") or "",
+        nota=registro.get("nota"),
+        vendidos=registro.get("vendidos"),
+        id_avaliacao=registro.get("id_avaliacao"),
+    )
+
+
 def gravar_urls_afiliado(
     caminho: Path,
     ofertas: Iterable[Oferta],
     mapa: dict[str, str] | None = None,
     template: str = "",
     caminho_ids: Path | None = None,
+    dry_run: bool = False,
 ) -> int:
     """Grava as URLs que ainda precisam de link, uma por linha.
 
@@ -1725,6 +1785,10 @@ def gravar_urls_afiliado(
 
     if caminho_ids is None:
         caminho_ids = caminho.with_name("afiliar_ids.txt")
+
+    if dry_run:
+        logger.info("[dry-run] %s e %s não gravados.", caminho, caminho_ids)
+        return len(pendentes)
 
     try:
         caminho.write_text("\n".join(pendentes) + "\n", encoding="utf-8")
@@ -2539,6 +2603,24 @@ def main(argv: list[str] | None = None) -> int:
             "Use --min-nota 0 se quiser listá-las mesmo sem avaliação."
         )
 
+    afiliados = carregar_afiliados(args.afiliado_arquivo)
+    template = args.afiliado_template or os.getenv("AFILIADO_TEMPLATE", "")
+    if not template and not afiliados:
+        logger.warning(
+            "Afiliado: nenhum link configurado; as ofertas novas ficam "
+            "pendentes (em ja_enviados.json) até você preencher "
+            "afiliados.json ou usar --afiliado-template."
+        )
+
+    pendentes_originais = enviados.get("pendentes") or {}
+    pendentes = {
+        id_: rec
+        for id_, rec in pendentes_originais.items()
+        if not _tem_link_para_registro(rec, afiliados, template)
+    }
+    mudou = pendentes != pendentes_originais
+    enviados["pendentes"] = pendentes
+
     selecionadas = filtrar_ofertas(
         coletadas,
         desconto_minimo=args.min_desconto,
@@ -2553,43 +2635,68 @@ def main(argv: list[str] | None = None) -> int:
         nota_efetiva,
     )
 
-    novas = selecionadas[: max(args.max, 1)]
-    if len(selecionadas) > len(novas):
+    novas: list[Oferta] = []
+    for oferta in selecionadas:
+        if _tem_link_para_oferta(oferta, afiliados, template):
+            novas.append(oferta)
+        else:
+            if oferta.id not in pendentes:
+                mudou = True
+            pendentes[oferta.id] = _registro_da_oferta(oferta)
+
+    limite = max(args.max, 1)
+    if len(novas) > limite:
         logger.info(
             "Limitando a %d oferta(s) neste run para não floodar o grupo; "
             "as demais ficam para os próximos ciclos.",
-            len(novas),
+            limite,
         )
+        novas = novas[:limite]
 
-    if not novas:
-        if not coletadas:
-            logger.warning(
-                "Nenhuma oferta coletada nesta execução. Isso normalmente indica "
-                "bloqueio anti-bot, credenciais/quota da API ou mudança no HTML; "
-                "o workflow continua verde."
-            )
-            if args.strict:
-                return 2
-        else:
-            logger.info("Nada novo para o grupo Achadinho neste ciclo.")
-        return 0
-
-    afiliados = carregar_afiliados(args.afiliado_arquivo)
-    if not args.afiliado_template and not afiliados:
-        logger.warning(
-            "Afiliado: nenhum link configurado; a legenda fica com o placeholder. "
-            "Use --afiliado-arquivo (afiliados.json) ou --afiliado-template."
-        )
+    pendente_ofertas = [_oferta_do_registro(rec) for rec in pendentes.values()]
     gravar_urls_afiliado(
         args.urls_afiliado,
-        novas,
+        pendente_ofertas,
         mapa=afiliados,
-        template=args.afiliado_template,
+        template=template,
+        dry_run=args.dry_run,
     )
+    if not pendente_ofertas and not args.dry_run:
+        caminho_ids_padrao = args.urls_afiliado.with_name("afiliar_ids.txt")
+        for caminho in (args.urls_afiliado, caminho_ids_padrao):
+            try:
+                caminho.unlink()
+            except (FileNotFoundError, IsADirectoryError, PermissionError, OSError):
+                pass
+
+    if not novas:
+        if not pendentes:
+            if not coletadas:
+                logger.warning(
+                    "Nenhuma oferta coletada nesta execução. Isso normalmente indica "
+                    "bloqueio anti-bot, credenciais/quota da API ou mudança no HTML; "
+                    "o workflow continua verde."
+                )
+                if args.strict:
+                    return 2
+            else:
+                logger.info("Nada novo para o grupo Achadinho neste ciclo.")
+        else:
+            logger.info(
+                "Nenhuma oferta nova com link de afiliado neste ciclo; "
+                "%d URL(s) gravada(s) para o painel de afiliados.",
+                len(pendente_ofertas),
+            )
+        enviados["grupo"] = GRUPO
+        if mudou:
+            enviados["atualizado_em"] = agora_iso()
+            salvar_enviados(args.arquivo, enviados, dry_run=args.dry_run)
+        return 0
+
     mensagens = formatar_mensagens(
         novas,
         afiliados=afiliados,
-        template=args.afiliado_template,
+        template=template,
     )
 
     logger.info("Mensagens prontas para o grupo %s:", GRUPO)

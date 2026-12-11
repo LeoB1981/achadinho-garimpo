@@ -49,6 +49,16 @@ espaço para o seu link de afiliado) e evita repetir ofertas usando o arquivo
 7. Se houver oferta nova, o workflow commita e faz push **apenas** de
    `ja_enviados.json`. Sem novidade, o arquivo não é alterado.
 
+### Fase pendente de afiliado
+
+Se alguma oferta ainda não tem link de afiliado (sem `afiliados.json`,
+`AFILIADOS_JSON` ou `AFILIADO_TEMPLATE`), ela **não é publicada**. Ela entra em
+`pendentes` do `ja_enviados.json` e sua URL vai para `afiliar_urls.txt` e
+`afiliar_ids.txt`. Quando você criar o link (painel de afiliados →
+`python preencher_afiliados.py links_afiliado.txt`), a próxima execução
+publica a oferta normalmente, com o link no lugar do
+`[COLE_SEU_LINK_AFILIADO]`.
+
 Cada mensagem tem o formato:
 
 ```
@@ -60,7 +70,7 @@ Cada mensagem tem o formato:
 ⭐ 4.9/5 · 10 mil+ vendidos
 
 🔗 Link original: https://produto.mercadolivre.com.br/MLB-...
-🔗 Link de afiliado: [COLE_SEU_LINK_AFILIADO]
+🔗 Link de afiliado: https://meli.la/2jRnQVr
 
 #Achadinho #OfertaDoDia
 ```
@@ -272,7 +282,11 @@ ofertas, mas o fluxo em lote acima é mais rápido.
 
 ### Detalhes
 
-- Ofertas já presentes no mapa são ignoradas ao montar `afiliar_urls.txt`.
+- Ofertas sem link de afiliado **não são publicadas**: elas ficam em
+  `pendentes` do `ja_enviados.json` e suas URLs são gravadas em
+  `afiliar_urls.txt`/`afiliar_ids.txt`. Quando o link existir, a próxima
+  execução publica a oferta normalmente (com o link no lugar do
+  `[COLE_SEU_LINK_AFILIADO]`).
 - Chaves começando com `_` em `afiliados.json` são tratadas como comentário.
 - Os links de afiliado **não são segredo** (aparecem nos posts). O arquivo
   `afiliados.json` versionado é o jeito mais simples. Se preferir não
@@ -312,8 +326,9 @@ ofertas, mas o fluxo em lote acima é mais rápido.
   (JSON-LD e links), mas revise `garimpo.py` se as ofertas pararem de aparecer.
 - **Agendamento:** o cron do GitHub é em UTC e pode atrasar alguns minutos em
   horários de pico; `*/30` é o mínimo prático.
-- **Afiliado:** sem `afiliados.json`/`AFILIADOS_JSON` (ou template), o link de
-  afiliado sai como `[COLE_SEU_LINK_AFILIADO]`. Veja a seção
+- **Afiliado:** sem `afiliados.json`/`AFILIADOS_JSON` (ou template), nenhuma
+  oferta é publicada. As ofertas novas ficam em `pendentes` do
+  `ja_enviados.json` e as URLs vão para `afiliar_urls.txt`; veja a seção
   "Links de afiliado" para preencher o mapa. Respeite os termos do Mercado Livre
   e as regras do grupo.
 - **Sem envio automático:** por design, o robô não fala com WhatsApp/Telegram.
