@@ -1,0 +1,6 @@
+{
+  "_como_usar": "Troque o exemplo por linhas no formato \"ID_DO_PRODUTO\": \"link_de_afiliado\". O ID aparece na URL do anuncio, por exemplo MLB3527480923.",
+  "_onde_pegar": "Painel de Afiliados do Mercado Livre: gere o link do produto e copie o endereco mercadolivre.com/sec/... para ca.",
+  "_dica": "Prefira configurar o segredo AFILIADOS_JSON no GitHub se nao quiser deixar os links publicados no repositorio.",
+  "_exemplo": "https://mercadolivre.com/sec/exemplo"
+}

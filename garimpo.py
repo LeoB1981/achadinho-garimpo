@@ -43,6 +43,7 @@ Variáveis de ambiente (todas opcionais):
     OFERTAS_URLS             URLs públicas separadas por vírgula (modo web)
     AFILIADO_TEMPLATE        template do link ({url}, {url_codificada}, {id})
     AFILIADOS_ARQUIVO        JSON {ID: link} (padrão: afiliados.json)
+    AFILIADOS_JSON           mesmo JSON acima, direto no env (tem prioridade)
     GERAR_VIDEO              "0" desliga o vídeo vertical (padrão: 1)
     PASTA_VIDEO              pasta dos mp4/txt (padrão: ofertas_video)
     ARQUIVO_ENVIADOS         caminho do JSON de controle (padrão: ja_enviados.json)
@@ -1605,8 +1606,42 @@ def filtrar_ofertas(
 # --------------------------------------------------------------------------- #
 
 
+def _mapa_de_afiliados(dados: Any) -> dict[str, str]:
+    """Normaliza um JSON ``{ID: link}`` descartando entradas inválidas.
+
+    Chaves começando com ``_`` são tratadas como comentários/documentação.
+    """
+    if not isinstance(dados, dict):
+        return {}
+    return {
+        str(chave).strip(): str(valor).strip()
+        for chave, valor in dados.items()
+        if not str(chave).strip().startswith("_")
+        and isinstance(valor, str)
+        and valor.strip()
+    }
+
+
 def carregar_afiliados(caminho: Path) -> dict[str, str]:
-    """Lê um JSON ``{id_do_produto: link_de_afiliado}`` (opcional)."""
+    """Lê os links de afiliado do env ``AFILIADOS_JSON`` ou do arquivo JSON.
+
+    ``AFILIADOS_JSON`` (opcional) tem prioridade e evita versionar os links
+    quando o repositório é público; o formato é o mesmo do arquivo:
+    ``{"MLB3527480923": "https://mercadolivre.com/sec/..."}``.
+    """
+    bruto = os.getenv("AFILIADOS_JSON", "").strip()
+    if bruto:
+        try:
+            mapa = _mapa_de_afiliados(json.loads(bruto))
+        except json.JSONDecodeError as erro:
+            logger.warning("Afiliados: AFILIADOS_JSON inválido (%s).", erro)
+            mapa = {}
+        if mapa:
+            logger.info(
+                "Afiliados: %d link(s) carregado(s) de AFILIADOS_JSON.", len(mapa)
+            )
+            return mapa
+
     if not caminho.exists():
         return {}
     try:
@@ -1614,16 +1649,11 @@ def carregar_afiliados(caminho: Path) -> dict[str, str]:
     except (OSError, json.JSONDecodeError) as erro:
         logger.warning("Afiliados: não consegui ler %s (%s).", caminho, erro)
         return {}
-    if not isinstance(dados, dict):
+    mapa = _mapa_de_afiliados(dados)
+    if not mapa:
         logger.warning("Afiliados: %s deve ser um objeto {ID: link}.", caminho)
         return {}
-    mapa = {
-        str(chave).strip(): str(valor).strip()
-        for chave, valor in dados.items()
-        if isinstance(valor, str) and valor.strip()
-    }
-    if mapa:
-        logger.info("Afiliados: %d link(s) carregado(s) de %s.", len(mapa), caminho)
+    logger.info("Afiliados: %d link(s) carregado(s) de %s.", len(mapa), caminho)
     return mapa
 
 

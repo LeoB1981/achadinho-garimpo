@@ -81,6 +81,8 @@ jobs:
           # Link de afiliado: template com {url}, {url_codificada} e/ou {id}.
           AFILIADO_TEMPLATE: ${{ vars.AFILIADO_TEMPLATE || '' }}
           AFILIADOS_ARQUIVO: ${{ vars.AFILIADOS_ARQUIVO || 'afiliados.json' }}
+          # Opcional: mesmo JSON {ID: link} como secret (tem prioridade sobre o arquivo).
+          AFILIADOS_JSON: ${{ secrets.AFILIADOS_JSON }}
           # Vídeo vertical curto por oferta (1 = ligado, 0 = desligado).
           GERAR_VIDEO: ${{ vars.GERAR_VIDEO || '1' }}
           PASTA_VIDEO: ofertas_video

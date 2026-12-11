@@ -215,6 +215,38 @@ python garimpo.py --html ofertas.html --dry-run --min-nota 4.5 --ordenar nota --
 O parser lê o arquivo exatamente como faria com a resposta HTTP. Foi assim que o
 robô foi validado com um snapshot real da página `/ofertas`.
 
+## Links de afiliado (painel oficial)
+
+O programa de afiliados do Mercado Livre gera **um link por produto**
+(`https://mercadolivre.com/sec/...`), sem parâmetro de URL. Por isso o robô usa
+um **mapa ID do produto → link**:
+
+```json
+{
+  "MLB3527480923": "https://mercadolivre.com/sec/1a2b3c"
+}
+```
+
+Passo a passo:
+
+1. Rode o garimpo (workflow ou `python garimpo.py --dry-run`) e veja no log /
+   `ultimas_ofertas.txt` o **ID** e a URL de cada oferta.
+2. No painel de afiliados, gere o link do produto.
+3. Adicione a linha correspondente em `afiliados.json`.
+4. Rode de novo: a legenda passa a sair com o link de afiliado no lugar do
+   `[COLE_SEU_LINK_AFILIADO]`.
+
+Detalhes:
+
+- Chaves começando com `_` em `afiliados.json` são tratadas como comentário.
+- **Repositório público?** Prefira cadastrar o mesmo JSON no secret
+  `AFILIADOS_JSON` (Settings → Secrets and variables → Actions). Ele tem
+  prioridade sobre o arquivo e não fica exposto.
+- Use `--dry-run` para conferir as legendas sem gravar `ja_enviados.json`.
+- Para serviços de terceiros que aceitam a URL como parâmetro, ainda existe o
+  `AFILIADO_TEMPLATE` com `{url}`, `{url_codificada}` e `{id}`, por exemplo
+  `https://servico/?u={url_codificada}`.
+
 ## Limitações importantes (leia)
 
 - **API oficial:** depende de o aplicativo estar ativo e com acesso aos
@@ -240,9 +272,10 @@ robô foi validado com um snapshot real da página `/ofertas`.
   (JSON-LD e links), mas revise `garimpo.py` se as ofertas pararem de aparecer.
 - **Agendamento:** o cron do GitHub é em UTC e pode atrasar alguns minutos em
   horários de pico; `*/30` é o mínimo prático.
-- **Afiliado:** o link `[COLE_SEU_LINK_AFILIADO]` é um marcador. Gere seus links
-  no programa de afiliados e substitua manualmente (ou adapte o script) antes de
-  publicar. Respeite os termos do Mercado Livre e as regras do grupo.
+- **Afiliado:** sem `afiliados.json`/`AFILIADOS_JSON` (ou template), o link de
+  afiliado sai como `[COLE_SEU_LINK_AFILIADO]`. Veja a seção
+  "Links de afiliado" para preencher o mapa. Respeite os termos do Mercado Livre
+  e as regras do grupo.
 - **Sem envio automático:** por design, o robô não fala com WhatsApp/Telegram.
   Assim você revisa preço e link antes de postar e não há risco de spam.
 
